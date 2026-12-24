@@ -19,6 +19,9 @@
     "url": "git+https://github.com/kiwt07/tidlive-sdk.git"
   },
   "bugs": "https://github.com/kiwt07/tidlive-sdk/issues",
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT",
   "author": "tidLIVE",
   "type": "module",

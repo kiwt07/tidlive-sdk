@@ -1,0 +1,38 @@
+# A tag vX.Y.Z puts that version on npm's staging area. Nobody can install it until an owner of the
+# package approves it on npm with two-factor authentication. There is no npm token: npm trusts this
+# workflow by its name (a "trusted publisher" in the settings of the package).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      COREPACK_ENABLE_DOWNLOAD_PROMPT: '0'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - name: The tag is the version in package.json
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      # `npm stage publish` does not look at "private", as `npm publish` does.
+      - name: The package is meant to be published
+        run: node -e "if (require('./package.json').private) throw new Error('package.json is private')"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      - name: Stage it on npm
+        run: npx --yes npm@12.2.3 stage publish
