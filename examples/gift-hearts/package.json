@@ -1,0 +1,11 @@
+{
+  "name": "gift-hearts",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Example item: hearts float up for every gift",
+  "license": "MIT",
+  "dependencies": {
+    "@tidlive/sdk": "^0.1.0"
+  }
+}

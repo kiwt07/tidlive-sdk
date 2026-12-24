@@ -1,0 +1,88 @@
+{
+  "manifestVersion": 1,
+  "id": "com.example.gift-hearts",
+  "version": "1.0.0",
+  "name": {
+    "th": "หัวใจลอย",
+    "en": "Gift hearts"
+  },
+  "description": {
+    "th": "หัวใจลอยขึ้นเมื่อมีคนส่งของขวัญ ของขวัญยิ่งแพง หัวใจยิ่งใหญ่",
+    "en": "Hearts float up when someone sends a gift. Bigger gifts, bigger hearts."
+  },
+  "publisher": {
+    "name": "Example Studio",
+    "supportEmail": "support@example.com"
+  },
+  "icon": "preview/thumb.svg",
+  "category": "effect",
+  "tags": ["hearts", "gift", "effect"],
+  "minSdkVersion": "0.1.0",
+  "entry": "index.html",
+  "events": ["gift"],
+  "permissions": ["audio"],
+  "settings": [
+    {
+      "key": "heartColor",
+      "type": "color",
+      "label": {
+        "th": "สีหัวใจ",
+        "en": "Heart colour"
+      },
+      "default": "#ff4d8d"
+    },
+    {
+      "key": "minGiftValue",
+      "type": "number",
+      "label": {
+        "th": "มูลค่าของขวัญขั้นต่ำ",
+        "en": "Minimum gift value"
+      },
+      "help": {
+        "th": "จำนวน × มูลค่าต่อชิ้น (เพชร)",
+        "en": "Quantity × value of one gift (diamonds)"
+      },
+      "default": 1,
+      "min": 0,
+      "max": 100000,
+      "step": 1
+    },
+    {
+      "key": "sound",
+      "type": "boolean",
+      "label": {
+        "th": "เปิดเสียง",
+        "en": "Play sound"
+      },
+      "default": true
+    },
+    {
+      "key": "trigger",
+      "type": "gift-trigger",
+      "label": {
+        "th": "ของขวัญที่ใช้",
+        "en": "Which gifts"
+      },
+      "help": {
+        "th": "เว้นว่าง = ทุกของขวัญ",
+        "en": "Empty = every gift"
+      },
+      "default": {
+        "minValue": 0,
+        "giftIds": []
+      }
+    }
+  ],
+  "initialSize": {
+    "width": 600,
+    "height": 800
+  },
+  "preview": {
+    "thumbnail": "preview/thumb.svg"
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "licence": "standard",
+  "randomness": "none"
+}

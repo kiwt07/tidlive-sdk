@@ -1,0 +1,11 @@
+node_modules/
+dist/
+coverage/
+*.tgz
+*.lpkg
+*.log
+.DS_Store
+.env
+.env.*
+# Copied from dist/ to try the example
+examples/no-build/game/lp-sdk.global.js

@@ -1,0 +1,18 @@
+{
+  // What is published. One file per module, so a bundler drops what an item does not import. No
+  // source maps: the output is readable as it is, and a map would point to files that are not in
+  // the package.
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "paths": {},
+    "rootDir": "src",
+    "outDir": "dist",
+    "noEmit": false,
+    "declaration": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.test.ts", "src/speech/fakes.ts"]
+}

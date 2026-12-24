@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b1030"/>
+      <stop offset="1" stop-color="#14081a"/>
+    </linearGradient>
+    <path id="h" d="M0 -6 C -6 -16 -22 -12 -22 2 C -22 14 -8 22 0 30 C 8 22 22 14 22 2 C 22 -12 6 -16 0 -6 Z"/>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg)"/>
+  <use href="#h" fill="#ff4d8d" transform="translate(320 170) scale(3.2)"/>
+  <use href="#h" fill="#ff4d8d" opacity="0.8" transform="translate(190 210) scale(1.6)"/>
+  <use href="#h" fill="#ff4d8d" opacity="0.7" transform="translate(460 120) scale(1.9)"/>
+  <use href="#h" fill="#ff4d8d" opacity="0.5" transform="translate(120 90) scale(1)"/>
+  <use href="#h" fill="#ff4d8d" opacity="0.6" transform="translate(540 250) scale(1.2)"/>
+  <rect x="200" y="290" width="240" height="40" rx="20" fill="#000" opacity="0.55"/>
+  <text x="320" y="317" fill="#fff" font-family="sans-serif" font-size="20" font-weight="600" text-anchor="middle">Nok sent Rose ×5</text>
+</svg>

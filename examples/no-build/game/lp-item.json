@@ -1,0 +1,68 @@
+{
+  "manifestVersion": 1,
+  "id": "com.example.no-build",
+  "version": "0.1.0",
+  "name": {
+    "th": "ขอบคุณของขวัญ",
+    "en": "Gift thanks"
+  },
+  "description": {
+    "th": "การ์ดขอบคุณลอยขึ้นทุกครั้งที่มีของขวัญ ของขวัญใหญ่การ์ดใหญ่ ทำด้วย HTML และ JavaScript ล้วน ไม่ต้อง build",
+    "en": "A thank-you card rises for every gift; bigger gifts, bigger cards. Plain HTML and JavaScript, no build step."
+  },
+  "publisher": {
+    "name": "Your name",
+    "supportEmail": "you@example.com"
+  },
+  "icon": "preview/thumb.svg",
+  "category": "effect",
+  "tags": ["gift"],
+  "minSdkVersion": "0.1.0",
+  "entry": "index.html",
+  "events": ["gift"],
+  "permissions": [],
+  "settings": [
+    {
+      "key": "color",
+      "type": "color",
+      "label": {
+        "th": "สีการ์ด",
+        "en": "Card colour"
+      },
+      "default": "#ff4d8d"
+    },
+    {
+      "key": "minValue",
+      "type": "number",
+      "label": {
+        "th": "แสดงเมื่อของขวัญมีค่าตั้งแต่",
+        "en": "Show gifts worth at least"
+      },
+      "default": 1,
+      "min": 1,
+      "max": 100000,
+      "step": 1
+    },
+    {
+      "key": "showName",
+      "type": "boolean",
+      "label": {
+        "th": "แสดงชื่อผู้ส่ง",
+        "en": "Show sender name"
+      },
+      "default": true
+    }
+  ],
+  "initialSize": {
+    "width": 600,
+    "height": 400
+  },
+  "preview": {
+    "thumbnail": "preview/thumb.svg"
+  },
+  "pricing": {
+    "model": "free"
+  },
+  "licence": "standard",
+  "randomness": "none"
+}
