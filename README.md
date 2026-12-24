@@ -1,5 +1,9 @@
 # tidLIVE SDK
 
+[![Check](https://github.com/kiwt07/tidlive-sdk/actions/workflows/check.yml/badge.svg)](https://github.com/kiwt07/tidlive-sdk/actions/workflows/check.yml)
+[![npm version](https://img.shields.io/npm/v/@tidlive/sdk)](https://www.npmjs.com/package/@tidlive/sdk)
+[![MIT licence](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 **English** · [ภาษาไทย](README.th.md)
 
 The TypeScript SDK for making games, effects and overlays that react to a live stream on tidLIVE.

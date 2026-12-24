@@ -1,5 +1,9 @@
 # tidLIVE SDK
 
+[![ผลตรวจ](https://github.com/kiwt07/tidlive-sdk/actions/workflows/check.yml/badge.svg)](https://github.com/kiwt07/tidlive-sdk/actions/workflows/check.yml)
+[![รุ่นบน npm](https://img.shields.io/npm/v/@tidlive/sdk)](https://www.npmjs.com/package/@tidlive/sdk)
+[![สัญญาอนุญาต MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
 [English](README.md) · **ภาษาไทย**
 
 SDK ภาษา TypeScript สำหรับทำเกม เอฟเฟกต์ และโอเวอร์เลย์ที่ตอบสนองกับไลฟ์บน tidLIVE
