@@ -24,14 +24,21 @@ import {
 export const PHONE_KINDS = ['targets'] as const;
 export const PHONE_TARGET_SIZES = ['s', 'm', 'l'] as const;
 export const PHONE_BOARD_SHAPES = ['round', 'square'] as const;
+/** `burst`: big, with a splash at its place. `note`: a small tag. `done`: a banner at the bottom. */
+export const PHONE_NOTICE_KINDS = ['burst', 'note', 'done'] as const;
 
 /** Limits of what `widget.phone` can show. Text lengths are in code points, not UTF-16 units. */
 export const PHONE_LIMITS = {
   targets: 24,
+  notices: 3,
+  /** Lines of one notice, each at most `labelChars` long. */
+  noticeLines: 3,
   titleChars: 40,
   /** `status` and `hint`. */
   textChars: 120,
   labelChars: 80,
+  /** The whole `data:` address of `board.picture`. It goes out with every state: keep it small. */
+  pictureChars: 8192,
   targetIdChars: 32,
   pressIdChars: 64,
   /** At most one state in this time; the newest always goes out. */
@@ -57,6 +64,17 @@ const stateShape = object({
       /** `#rrggbb` */
       color: optional(string({ pattern: /^#[0-9a-fA-F]{6}$/ })),
       shape: optional(enumOf(PHONE_BOARD_SHAPES)),
+      /**
+       * Drawn behind the targets, over the whole board (10 wide, 11 high), in place of `color` and
+       * `shape`: an SVG, PNG or WebP as a `data:` address. Shown as an image, so nothing in it runs
+       * or loads. Say in `title`, `status` or `hint` whatever a screen reader has to know.
+       */
+      picture: optional(
+        string({
+          max: PHONE_LIMITS.pictureChars,
+          pattern: /^data:image\/(?:svg\+xml|png|webp)(?:;base64)?,[\w%.~!*'()+/=-]+$/,
+        }),
+      ),
     }),
   ),
   targets: array(
@@ -72,6 +90,27 @@ const stateShape = object({
       progress: optional(number({ min: 0, max: 1 })),
     }),
     { max: PHONE_LIMITS.targets },
+  ),
+  /**
+   * Short messages over the board, such as who sent what was just popped. One appears when its `id`
+   * is new, goes away by itself after a few seconds, and earlier when it is no longer in the state.
+   * Leave it in the state: it is not shown twice, nor on a phone that opens later.
+   */
+  notices: optional(
+    array(
+      object({
+        id: targetId,
+        kind: enumOf(PHONE_NOTICE_KINDS),
+        /** Of three lines, the first is small. */
+        lines: array(string({ min: 1, maxCodePoints: PHONE_LIMITS.labelChars }), {
+          max: PHONE_LIMITS.noticeLines,
+        }),
+        /** Where it happened, in percent of the board; the middle without them. */
+        x: optional(percent),
+        y: optional(percent),
+      }),
+      { max: PHONE_LIMITS.notices },
+    ),
   ),
 });
 
@@ -118,6 +157,14 @@ export function cutPhoneTexts(state: PhoneState): PhoneState {
     ...(state.status === undefined ? {} : { status: cut(state.status, PHONE_LIMITS.textChars) }),
     ...(state.hint === undefined ? {} : { hint: cut(state.hint, PHONE_LIMITS.textChars) }),
     targets: state.targets.map((t) => ({ ...t, label: cut(t.label, PHONE_LIMITS.labelChars) })),
+    ...(state.notices === undefined
+      ? {}
+      : {
+          notices: state.notices.map((n) => ({
+            ...n,
+            lines: n.lines.map((line) => cut(line, PHONE_LIMITS.labelChars)),
+          })),
+        }),
   };
 }
 

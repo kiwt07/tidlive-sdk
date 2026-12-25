@@ -19,6 +19,7 @@ const state = {
   board: { color: '#ffccaa', shape: 'round' },
   targets: [{ ...target, progress: 0.5 }],
 } satisfies PhoneState;
+const picture = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg"/>')}`;
 const astral = '\u{1D4D0}'; // 2 UTF-16 units, 1 code point
 
 describe('parsePhoneState', () => {
@@ -26,6 +27,38 @@ describe('parsePhoneState', () => {
     expect(parsePhoneState(state)).toEqual({ ok: true, value: state });
     expect(parsePhoneState({ kind: 'targets', title: 'X', targets: [] }).ok).toBe(true);
     expect(parsePhoneState({ ...state, targets: [{ ...target, id: 'left-1' }] }).ok).toBe(true);
+  });
+
+  it('accepts a picture for the board, as data only', () => {
+    const board = (address: string) =>
+      parsePhoneState({ ...state, board: { picture: address } }).ok;
+    expect(board(picture)).toBe(true);
+    expect(board('data:image/png;base64,iVBORw0KGgo=')).toBe(true);
+    for (const address of [
+      'https://x.example/face.svg',
+      'data:text/html,%3Cb%3E',
+      'data:image/svg+xml,<svg>',
+      'data:image/png,x"onerror="y',
+      'javascript:alert(1)',
+      `${picture}${'x'.repeat(PHONE_LIMITS.pictureChars)}`,
+    ])
+      expect(board(address), address.slice(0, 40)).toBe(false);
+  });
+
+  it('accepts notices within the limits only', () => {
+    const notice = { id: 'pop-1', kind: 'burst', lines: ['From', 'Mint', 'popped!'], x: 40, y: 60 };
+    const ok = (...notices: unknown[]) => parsePhoneState({ ...state, notices }).ok;
+    expect(ok(notice, { id: 2, kind: 'done', lines: ['All clear!'] })).toBe(true);
+    expect(ok(notice, notice, notice, notice)).toBe(false);
+    for (const bad of [
+      { kind: 'html' },
+      { lines: ['a', 'b', 'c', 'd'] },
+      { lines: [''] },
+      { lines: ['x'.repeat(PHONE_LIMITS.labelChars + 1)] },
+      { x: 101 },
+      { by: 'Mint' },
+    ])
+      expect(ok({ ...notice, ...bad }), JSON.stringify(bad).slice(0, 40)).toBe(false);
   });
 
   it('gives back a fresh object', () => {
@@ -63,15 +96,25 @@ describe('parsePhoneState', () => {
       title: astral.repeat(PHONE_LIMITS.titleChars),
       status: astral.repeat(PHONE_LIMITS.textChars),
       hint: astral.repeat(PHONE_LIMITS.textChars),
+      board: { ...state.board, picture: picture.padEnd(PHONE_LIMITS.pictureChars, 'x') },
       targets: Array.from({ length: PHONE_LIMITS.targets }, (_, i) => ({
         ...target,
         id: `${i}`.padEnd(32, '-'),
         label: astral.repeat(PHONE_LIMITS.labelChars),
         progress: 0.123456,
       })),
+      notices: Array.from({ length: PHONE_LIMITS.notices }, (_, i) => ({
+        id: `${i}`.padEnd(32, '-'),
+        kind: 'burst',
+        lines: Array.from({ length: PHONE_LIMITS.noticeLines }, () =>
+          astral.repeat(PHONE_LIMITS.labelChars),
+        ),
+        x: 12.345678,
+        y: 12.345678,
+      })),
     };
     expect(parsePhoneState(largest).ok).toBe(true);
-    expect(new TextEncoder().encode(JSON.stringify(largest)).length).toBeLessThan(16 * 1024);
+    expect(new TextEncoder().encode(JSON.stringify(largest)).length).toBeLessThan(24 * 1024);
   });
 });
 
@@ -178,12 +221,14 @@ describe('widget.phone', () => {
       title: astral.repeat(500),
       status: 'x'.repeat(500),
       targets: [{ ...target, label: 'y'.repeat(500) }],
+      notices: [{ id: 1, kind: 'note', lines: ['z'.repeat(500)] }],
     });
     await host.settle();
     expect(host.rejected).toEqual([]);
     const [sent] = host.phoneStates;
     expect(sent!.title).toBe(`${astral.repeat(PHONE_LIMITS.titleChars - 1)}…`);
     expect(sent!.targets[0]!.label).toHaveLength(PHONE_LIMITS.labelChars);
+    expect(sent!.notices![0]!.lines[0]).toHaveLength(PHONE_LIMITS.labelChars);
   });
 
   it('throws on a state the host would refuse', async () => {

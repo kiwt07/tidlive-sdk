@@ -15,7 +15,7 @@ The first public version, `0.1.0`.
 - Six event types: `gift`, `like`, `comment`, `follow`, `share` and `join`, with `giftValue` and `isEvent`.
 - `widget.volume`: the streamer's volume slider and mute, with `gainFor` and `createVolume`.
 - `createSpeaker`: read text aloud with tidLIVE's voice or the computer's.
-- `widget.phone`: control a game from the streamer's phone.
+- `widget.phone`: control a game from the streamer's phone, with a picture on its board and short messages.
 - `widget.platformMode`: know when the item is shown in TikTok LIVE Studio.
 - `@tidlive/sdk/testing`: a mock host and mock events, for tests without a browser.
 - `lp-sdk.js` and `lp-sdk.global.js`: the SDK in one file, for projects without a build step.
