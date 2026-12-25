@@ -5,6 +5,10 @@ All notable changes to this package are written here. The format is
 [Semantic Versioning](https://semver.org/). What counts as breaking is in the
 [README](README.md#versions-and-support).
 
+## [0.1.1] - 2026-12-25
+
+The code is the same as in 0.1.0. This is the first version that the release workflow on GitHub sends to npm.
+
 ## [0.1.0] - 2026-12-25
 
 The first public version.

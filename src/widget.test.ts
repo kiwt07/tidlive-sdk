@@ -20,7 +20,7 @@ describe('createWidget', () => {
     );
     expect(widget.loaded).toBe(true);
     expect(order).toEqual(['load:#ff0000:en', 'event:like', 'event:gift']);
-    expect(host.received[0]).toMatchObject({ type: 'ready', sdkVersion: '0.1.0' });
+    expect(host.received[0]).toMatchObject({ type: 'ready', sdkVersion: '0.1.1' });
     expect(host.rejected).toEqual([]);
   });
 
@@ -179,7 +179,7 @@ describe('storage', () => {
                       },
                       settings: {},
                       locale: 'th',
-                      sdkVersion: '0.1.0',
+                      sdkVersion: '0.1.1',
                     });
                 });
               }

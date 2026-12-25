@@ -1,6 +1,6 @@
 {
   "name": "@tidlive/sdk",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "SDK for making games, effects and overlays that react to a live stream on tidLIVE",
   "keywords": [
     "tidlive",

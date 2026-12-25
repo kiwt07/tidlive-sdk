@@ -48,7 +48,7 @@ describe('protocol', () => {
       },
       settings: { color: '#ffffff' },
       locale: 'en',
-      sdkVersion: '0.1.0',
+      sdkVersion: '0.1.1',
     });
     expect(r.ok).toBe(true);
     const base = r.ok ? r.message : undefined;
@@ -115,7 +115,7 @@ describe('protocol', () => {
         },
         settings: {},
         locale: 'th',
-        sdkVersion: '0.1.0',
+        sdkVersion: '0.1.1',
       };
       expect(parseHostMessage({ ...init, capabilities: ['speech'] }).ok).toBe(true);
       expect(parseHostMessage({ ...init, capabilities: ['speech', 'phone'] }).ok).toBe(true);

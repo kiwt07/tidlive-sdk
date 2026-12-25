@@ -98,7 +98,7 @@ describe('volume and init', () => {
       },
       settings: {},
       locale: 'th',
-      sdkVersion: '0.1.0',
+      sdkVersion: '0.1.1',
     });
     expect(parseHostMessage(init).ok).toBe(true);
     expect(parseHostMessage({ ...init, volume: { level: 40, muted: false } }).ok).toBe(false);
