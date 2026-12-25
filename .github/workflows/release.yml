@@ -1,6 +1,6 @@
-# A tag vX.Y.Z puts that version on npm's staging area. Nobody can install it until an owner of the
-# package approves it on npm with two-factor authentication. There is no npm token: npm trusts this
-# workflow by its name (a "trusted publisher" in the settings of the package).
+# A tag vX.Y.Z publishes that version on npm at once, for everybody, after the same check as every
+# push. There is no npm token: npm trusts this workflow by its name (a "trusted publisher" in the
+# settings of the package).
 name: release
 
 on:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  stage:
+  publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -28,11 +28,10 @@ jobs:
           node-version-file: .nvmrc
       - name: The tag is the version in package.json
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
-      # Staging does not stop at "private" by itself (seen with npm 12.2.3).
       - name: The package is meant to be published
         run: node -e "if (require('./package.json').private) throw new Error('package.json is private')"
       - run: corepack enable
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
-      - name: Stage it on npm
-        run: npx --yes npm@12.2.3 stage publish
+      - name: Publish it on npm
+        run: npx --yes npm@12.2.3 publish
