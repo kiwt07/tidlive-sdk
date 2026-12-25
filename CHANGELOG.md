@@ -5,9 +5,9 @@ All notable changes to this package are written here. The format is
 [Semantic Versioning](https://semver.org/). What counts as breaking is in the
 [README](README.md#versions-and-support).
 
-## [Unreleased]
+## [0.1.0] - 2026-12-25
 
-The first public version, `0.1.0`.
+The first public version.
 
 ### Added
 

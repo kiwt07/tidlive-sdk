@@ -55,22 +55,17 @@ widget.on('gift', (gift) => {
 
 ## ติดตั้ง
 
-แพ็กเกจ**ยังไม่อยู่บน npm** ระหว่างนี้ให้สร้างไฟล์จาก repo นี้ แล้วติดตั้งในโปรเจกต์ของคุณ
-
 ```sh
-# in this repository
-corepack enable
-pnpm install
-pnpm pack                    # writes tidlive-sdk-0.1.0.tgz
-
-# in your project
-npm install ../tidlive-sdk/tidlive-sdk-0.1.0.tgz   # or: pnpm add, with the same path
+npm install @tidlive/sdk     # or: pnpm add @tidlive/sdk
 ```
 
-เมื่อขึ้น npm แล้วจะเหลือแค่ `npm install @tidlive/sdk` หรือ `pnpm add @tidlive/sdk`
+ต้องมี **`lp-creator`** ด้วย เป็นคำสั่งสำหรับลอง ตรวจ และแพ็กไอเทม
 
-ต้องมี **`lp-creator`** ด้วย เป็นคำสั่งสำหรับลอง ตรวจ และแพ็กไอเทม ดาวน์โหลด `lp-creator.tgz` จากหน้า starter kit
-ของ <https://developers.tidlive.com> แล้วสั่ง
+> [!NOTE]
+> <https://developers.tidlive.com> จะเปิดพร้อมกับ tidLIVE และ `lp-creator` ดาวน์โหลดได้จากที่นั่น
+> ระหว่างนี้ใช้แพ็กเกจนี้เขียนและ[ทดสอบ](#เขียนเทสต์)ไอเทมได้ แต่ยังแพ็กและส่งไอเทมไม่ได้
+
+ดาวน์โหลด `lp-creator.tgz` จากหน้า starter kit ของเว็บนั้น แล้วสั่ง
 
 ```sh
 npm install -D ./lp-creator.tgz

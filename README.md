@@ -56,23 +56,17 @@ You make it, and streamers install it from the tidLIVE shop, free or for a price
 
 ## Install
 
-The package is **not on the npm registry yet**. Until it is, build the file here and install it in
-your project:
-
 ```sh
-# in this repository
-corepack enable
-pnpm install
-pnpm pack                    # writes tidlive-sdk-0.1.0.tgz
-
-# in your project
-npm install ../tidlive-sdk/tidlive-sdk-0.1.0.tgz   # or: pnpm add, with the same path
+npm install @tidlive/sdk     # or: pnpm add @tidlive/sdk
 ```
 
-Once it is published this becomes `npm install @tidlive/sdk` or `pnpm add @tidlive/sdk`.
+You also need **`lp-creator`**, the command that runs, checks and packs an item.
 
-You also need **`lp-creator`**, the command that runs, checks and packs an item. Download
-`lp-creator.tgz` from the starter kit page of <https://developers.tidlive.com>, then:
+> [!NOTE]
+> <https://developers.tidlive.com> opens together with tidLIVE, and `lp-creator` is downloaded there.
+> Until then you can write and [test](#testing) an item with this package, but not pack or submit it.
+
+Download `lp-creator.tgz` from the starter kit page of that site, then:
 
 ```sh
 npm install -D ./lp-creator.tgz
